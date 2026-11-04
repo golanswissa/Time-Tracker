@@ -54,7 +54,7 @@ const DEFAULT_RETAINER: RetainerSettings = {
   enabled: false,
   dayOfMonth: 29,
   monthlyCap: 18000,
-  monthlyTarget: 18350,
+  monthlyTarget: 18250,
   tier1Hours: 100,
   tier1Rate: 100,
   tier2Rate: 80,
