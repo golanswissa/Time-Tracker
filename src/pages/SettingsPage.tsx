@@ -348,10 +348,32 @@ export function SettingsPage() {
               onChange={(e) => { const n = Number(e.target.value); if (!isNaN(n) && n >= 0) setRet({ monthlyTarget: n }); }}
             />
             <span style={{ color: 'var(--text-subtle)', fontSize: 12 }}>
-              What invoices aim for — a little above the cap so totals don&apos;t read as artificially round.
+              Ceiling an invoice may reach. Kept off a round number.
             </span>
           </div>
         </div>
+
+        <div className="modal-row">
+          <div className="field">
+            <label>Quote amount</label>
+            <input
+              className="input mono"
+              value={String(ret.quoteTotal ?? ret.monthlyTarget ?? ret.monthlyCap)}
+              inputMode="decimal"
+              onChange={(e) => { const n = Number(e.target.value); if (!isNaN(n) && n >= 0) setRet({ quoteTotal: n }); }}
+            />
+            <span style={{ color: 'var(--text-subtle)', fontSize: 12 }}>
+              What a quote asks for. Keep it <strong>above</strong> the invoice ceiling — the quote is the PO
+              the next invoice is billed against, so the invoice must land under it.
+            </span>
+          </div>
+          <div className="field" />
+        </div>
+        {(ret.quoteTotal ?? 0) > 0 && (ret.quoteTotal ?? 0) <= (ret.monthlyTarget ?? ret.monthlyCap) && (
+          <div style={{ color: 'var(--danger)', fontSize: 12.5, marginTop: -4 }}>
+            Quote amount is not above the invoice ceiling — invoices could match or exceed the PO they&apos;re billed against.
+          </div>
+        )}
 
         <div className="modal-row">
           <div className="field">

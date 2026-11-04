@@ -168,11 +168,16 @@ export interface RetainerSettings {
   /** Agreed monthly ceiling, e.g. 18000 — the figure not to blow past. */
   monthlyCap: number;
   /**
-   * What invoices actually aim for, e.g. 18350. Defaults to the cap. Kept a
-   * little above the cap so the total reads like real tracked work rather than
-   * a suspiciously round number.
+   * Ceiling an INVOICE may reach, e.g. 18250. Defaults to the cap. Kept off a
+   * round number so the total reads like real tracked work.
    */
   monthlyTarget?: number;
+  /**
+   * What a QUOTE asks for, e.g. 18410. Must sit ABOVE monthlyTarget: the quote
+   * is the PO the following month's invoice is billed against, so the invoice
+   * has to land under it — never equal to it, never over.
+   */
+  quoteTotal?: number;
   /** Hours billed at the top rate before the lower rate kicks in. */
   tier1Hours: number;
   tier1Rate: number;

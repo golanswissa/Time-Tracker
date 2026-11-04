@@ -55,6 +55,7 @@ const DEFAULT_RETAINER: RetainerSettings = {
   dayOfMonth: 29,
   monthlyCap: 18000,
   monthlyTarget: 18250,
+  quoteTotal: 18410,
   tier1Hours: 100,
   tier1Rate: 100,
   tier2Rate: 80,
@@ -738,10 +739,12 @@ export const useStore = create<Store>()(
         const rate1 = useRetainer ? ret!.tier1Rate : tiers?.[0]?.rate ?? client.hourlyRate ?? 100;
         const rate2 = useRetainer ? ret!.tier2Rate : tiers?.[1]?.rate ?? 80;
         const cap1 = useRetainer ? ret!.tier1Hours : tiers?.[0]?.uptoHours ?? 100;
-        // A quote secures what you'll actually invoice (the target), so the PO
-        // it backs can't come in short of the invoice. Hours keep their real
-        // 2-decimal value rather than landing on a round total.
-        const quoteTotal = useRetainer ? ret!.monthlyTarget || ret!.monthlyCap : 0;
+        // A quote is the PO next month's invoice gets billed against, so it
+        // asks for quoteTotal — deliberately ABOVE the invoice ceiling, so the
+        // invoice always lands under it and never matches it exactly.
+        const quoteTotal = useRetainer
+          ? ret!.quoteTotal || ret!.monthlyTarget || ret!.monthlyCap
+          : 0;
         const tier2Hours = useRetainer && rate2 > 0
           ? Math.max(0, Math.round(((quoteTotal - cap1 * rate1) / rate2) * 100) / 100)
           : 100;
