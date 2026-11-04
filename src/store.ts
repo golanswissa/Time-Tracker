@@ -128,10 +128,12 @@ function buildRetainerLineItems(
 
   const tracked = rows.reduce((a, x) => a + x.hours, 0);
   const name = (pid: string) => projects.find((p) => p.id === pid)?.name || 'Design & studio work';
-  // Scale the real split up/down to the target; with nothing tracked, fall back
-  // to a single generic retainer line.
+  // Bill the hours actually tracked. The target is a CEILING, not a magnet: a
+  // heavy month is scaled back to it, a light month is billed as worked rather
+  // than inflated. With nothing tracked at all, fall back to the full retainer.
+  const billHours = tracked > 0 ? Math.min(tracked, targetHours) : targetHours;
   const scaled = tracked > 0
-    ? rows.map((x) => ({ label: name(x.pid), hours: (x.hours / tracked) * targetHours }))
+    ? rows.map((x) => ({ label: name(x.pid), hours: (x.hours / tracked) * billHours }))
     : [{ label: 'Design & studio retainer', hours: targetHours }];
 
   const round2 = (n: number) => Math.round(n * 100) / 100;
