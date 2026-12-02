@@ -37,16 +37,26 @@ export default function App() {
   const [reportsInitialClient, setReportsInitialClient] = useState<string | null>(null);
 
   const runMonthlyBillingIfDue = useStore((s) => s.runMonthlyBillingIfDue);
+  // Watch the retainer config so switching it on (or changing the client or run
+  // day) re-checks straight away instead of waiting for the next reload.
+  const retainerKey = useStore((s) => {
+    const r = s.settings.retainer;
+    return r ? `${r.enabled}|${r.clientId ?? ''}|${r.dayOfMonth}` : 'off';
+  });
+
+  useEffect(() => { seedIfEmpty(); }, []);
 
   useEffect(() => {
-    seedIfEmpty();
     // Draft this cycle's invoice + next month's quote once we're past the run
-    // day (and catch a missed month). Safe on every boot — it no-ops once the
-    // cycle has run. The notification is driven by stored state, not by this
-    // return value, so it survives a reload.
+    // day, and catch a month that was missed. No-ops once the cycle has run,
+    // so it's safe to call often. The notification reads stored state, so it
+    // survives a reload.
     runMonthlyBillingIfDue();
+    // A tab left open for days still needs to notice the run day arriving.
+    const id = setInterval(() => runMonthlyBillingIfDue(), 60 * 60 * 1000);
+    return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [retainerKey]);
 
   useEffect(() => {
     if (route === 'invoices' && openInvoiceId) {

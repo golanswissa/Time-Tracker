@@ -438,7 +438,10 @@ export function SettingsPage() {
         <div className="settings-row">
           <div>
             <div className="label">Run now</div>
-            <div className="sub">Draft this cycle&apos;s invoice and quote immediately, without waiting for the day.</div>
+            <div className="sub">
+              Not normally needed — switching this on, or the run day arriving, drafts the documents
+              on its own. Use this only to force a cycle early or re-check after editing the figures.
+            </div>
           </div>
           <button className="btn" onClick={handleRunNow} disabled={!ret.enabled || !ret.clientId}>
             Run now
