@@ -11,7 +11,6 @@ import { InvoicePage } from './pages/InvoicePage';
 import { QuotePage } from './pages/QuotePage';
 import type { Route } from './types';
 import { seedIfEmpty, useStore } from './store';
-import { MonthlyBundleBanner } from './components/MonthlyBundleBanner';
 
 const ALL_ROUTES: Route[] = ['today', 'plan', 'timer', 'clients', 'reports', 'projects', 'tasks', 'invoices', 'settings'];
 
@@ -95,8 +94,6 @@ export default function App() {
 
   return (
     <AppShell route={isDay ? 'today' : route} onNavigate={navigate}>
-      {/* Month-end notification — persists until the bundle is collected. */}
-      {isDay && <MonthlyBundleBanner />}
       {isDay && <DayView />}
       {route === 'clients' && <ClientsPage onOpenReport={gotoReports} />}
       {route === 'reports' && (

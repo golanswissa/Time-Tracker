@@ -6,6 +6,7 @@ import { useStore } from '../store';
 import { ChatRail } from './ChatRail';
 import { TaskPanel } from './TaskPanel';
 import { SunArc } from './SunArc';
+import { MonthlyBundleBanner } from './MonthlyBundleBanner';
 import logoUrl from '../../logo.svg';
 import {
   IconPlus, IconLines,
@@ -66,7 +67,11 @@ export function AppShell({ route, onNavigate, children }: Props) {
   }, [themeMode]);
 
   return (
-    <div className="wk-app">
+    <div className="wk-shell">
+      {/* Month-end notification — sits above the whole app, on every page,
+          and pushes the rest of the layout down rather than overlapping it. */}
+      <MonthlyBundleBanner />
+      <div className="wk-app">
       {/* ambient sky-dome background (day view only) */}
       {route === 'today' && <SunArc />}
 
@@ -109,6 +114,7 @@ export function AppShell({ route, onNavigate, children }: Props) {
 
       {/* create/edit overlay */}
       <TaskPanel />
+      </div>
     </div>
   );
 }

@@ -800,7 +800,9 @@ a { color: inherit; text-decoration: none; }
 /* Month-end notification: invoice + report + next month's quote ready to grab */
 .wk-bundle{
   display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-  margin:0 0 18px; padding:13px 15px; border-radius:12px;
+  position:sticky; top:0; z-index:60; width:100%;
+  margin:0; padding:13px 22px; border-radius:0;
+  border-left:none; border-right:none; border-top:none;
   background:color-mix(in srgb, var(--wk-yellow) 30%, transparent);
   border:1px solid color-mix(in srgb, var(--wk-yellow) 62%, transparent);
   color:var(--text);
@@ -1254,7 +1256,9 @@ html.dark .invoice-page .invoice-doc { background: #fff; }
 :root{ --wk-yellow:#faf68f; --wk-green:#0f7a45; --wk-red:#b4502a; }
 
 /* shell: responsive 3-column (nav cuts in · main · chat cuts in) */
-.wk-app{ display:flex; min-height:100vh; }
+/* Shell column: the month-end notification sits above the app and pushes it down. */
+.wk-shell{ display:flex; flex-direction:column; min-height:100vh; }
+.wk-app{ display:flex; flex:1; min-height:0; }
 .wk-sidenav{ width:0; flex-shrink:0; overflow:hidden; background:var(--bg); border-right:1px solid var(--gray-100); transition:width .22s ease; }
 .wk-sidenav.on{ width:248px; }
 .wk-sn-in{ width:248px; height:100vh; position:sticky; top:0; padding:18px 14px 16px; display:flex; flex-direction:column; }
