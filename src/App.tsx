@@ -10,8 +10,8 @@ import { InvoicesPage } from './pages/InvoicesPage';
 import { InvoicePage } from './pages/InvoicePage';
 import { QuotePage } from './pages/QuotePage';
 import type { Route } from './types';
-import { seedIfEmpty, useStore, type MonthlyRunResult } from './store';
-import { formatMonthLong, parseMonthKey } from './utils';
+import { seedIfEmpty, useStore } from './store';
+import { MonthlyBundleBanner } from './components/MonthlyBundleBanner';
 
 const ALL_ROUTES: Route[] = ['today', 'plan', 'timer', 'clients', 'reports', 'projects', 'tasks', 'invoices', 'settings'];
 
@@ -37,15 +37,14 @@ export default function App() {
   const [reportsInitialClient, setReportsInitialClient] = useState<string | null>(null);
 
   const runMonthlyBillingIfDue = useStore((s) => s.runMonthlyBillingIfDue);
-  const [monthlyRun, setMonthlyRun] = useState<MonthlyRunResult | null>(null);
 
   useEffect(() => {
     seedIfEmpty();
     // Draft this cycle's invoice + next month's quote once we're past the run
-    // day (and catch a missed month). Safe to call on every boot — it no-ops
-    // once the cycle has run.
-    const r = runMonthlyBillingIfDue();
-    if (r && (r.createdInvoice || r.createdQuote)) setMonthlyRun(r);
+    // day (and catch a missed month). Safe on every boot — it no-ops once the
+    // cycle has run. The notification is driven by stored state, not by this
+    // return value, so it survives a reload.
+    runMonthlyBillingIfDue();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -86,26 +85,8 @@ export default function App() {
 
   return (
     <AppShell route={isDay ? 'today' : route} onNavigate={navigate}>
-      {monthlyRun && (
-        <div className="wk-runbanner no-print">
-          <span>
-            <strong>Monthly billing drafted.</strong>{' '}
-            {formatMonthLong(parseMonthKey(monthlyRun.invoiceMonth))} invoice and{' '}
-            {formatMonthLong(parseMonthKey(monthlyRun.quoteMonth))} quote are ready to review.
-          </span>
-          {monthlyRun.invoiceId && (
-            <button onClick={() => { openInvoice(monthlyRun.invoiceId!); setMonthlyRun(null); }}>
-              Open invoice
-            </button>
-          )}
-          {monthlyRun.quoteId && (
-            <button onClick={() => { openQuote(monthlyRun.quoteId!); setMonthlyRun(null); }}>
-              Open quote
-            </button>
-          )}
-          <button className="x" onClick={() => setMonthlyRun(null)} aria-label="Dismiss">×</button>
-        </div>
-      )}
+      {/* Month-end notification — persists until the bundle is collected. */}
+      {isDay && <MonthlyBundleBanner />}
       {isDay && <DayView />}
       {route === 'clients' && <ClientsPage onOpenReport={gotoReports} />}
       {route === 'reports' && (

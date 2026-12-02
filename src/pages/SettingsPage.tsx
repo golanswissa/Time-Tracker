@@ -227,13 +227,39 @@ export function SettingsPage() {
               />
             </div>
             <div className="field">
-              <label>Next number</label>
+              <label>Next invoice number</label>
               <input
                 className="input mono"
                 value={String(inv.nextNumber)}
                 onChange={(e) => {
                   const n = Number(e.target.value);
                   if (!isNaN(n) && n >= 1) updateInvoicingSettings({ nextNumber: Math.floor(n) });
+                }}
+                inputMode="numeric"
+              />
+              <span style={{ color: 'var(--text-subtle)', fontSize: 12 }}>
+                Must continue the sequence you&apos;ve actually sent, or a new invoice reuses a number.
+              </span>
+            </div>
+          </div>
+          <div className="modal-row">
+            <div className="field">
+              <label>Quote prefix</label>
+              <input
+                className="input"
+                placeholder="QUO-"
+                value={inv.quotePrefix || ''}
+                onChange={(e) => updateInvoicingSettings({ quotePrefix: e.target.value })}
+              />
+            </div>
+            <div className="field">
+              <label>Next quote number</label>
+              <input
+                className="input mono"
+                value={String(inv.quoteNextNumber ?? 1)}
+                onChange={(e) => {
+                  const n = Number(e.target.value);
+                  if (!isNaN(n) && n >= 1) updateInvoicingSettings({ quoteNextNumber: Math.floor(n) });
                 }}
                 inputMode="numeric"
               />

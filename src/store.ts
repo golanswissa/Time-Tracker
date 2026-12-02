@@ -251,6 +251,8 @@ interface Actions {
   deleteQuote: (id: string) => void;
   // Recurring retainer billing
   runMonthlyBillingIfDue: (force?: boolean) => MonthlyRunResult | null;
+  /** Mark a cycle's bundle as collected so the notification stops showing. */
+  markBundleCollected: (cycle: string) => void;
 
   // Planner — scheduled tasks
   addScheduledTask: (data: Omit<ScheduledTask, 'id' | 'createdAt' | 'status'> & { status?: TaskStatus }) => ScheduledTask;
@@ -876,6 +878,14 @@ export const useStore = create<Store>()(
         }));
         return { invoiceId, quoteId, invoiceMonth: dueCycle, quoteMonth: quoteCycle, createdInvoice, createdQuote };
       },
+
+      markBundleCollected: (cycle) =>
+        set((s) => ({
+          settings: {
+            ...s.settings,
+            retainer: { ...(s.settings.retainer ?? DEFAULT_RETAINER), lastBundleMonth: cycle },
+          },
+        })),
 
       // ---------- Planner: scheduled tasks ----------
       addScheduledTask: (data) => {

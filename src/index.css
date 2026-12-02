@@ -797,21 +797,40 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.1504px;
 }
 
-/* Monthly-billing banner — shown once after the 29th run drafts the documents */
-.wk-runbanner{
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-  margin:0 0 18px; padding:12px 14px; border-radius:10px;
-  background:color-mix(in srgb, var(--wk-yellow) 32%, transparent);
-  border:1px solid color-mix(in srgb, var(--wk-yellow) 60%, transparent);
-  font-size:13.5px; color:var(--text);
+/* Month-end notification: invoice + report + next month's quote ready to grab */
+.wk-bundle{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  margin:0 0 18px; padding:13px 15px; border-radius:12px;
+  background:color-mix(in srgb, var(--wk-yellow) 30%, transparent);
+  border:1px solid color-mix(in srgb, var(--wk-yellow) 62%, transparent);
+  color:var(--text);
 }
-.wk-runbanner span{ flex:1; min-width:220px; }
-.wk-runbanner button{
-  border:1px solid var(--gray-100); background:var(--surface); color:var(--text);
-  border-radius:999px; padding:5px 13px; font-size:12.5px; font-weight:600; cursor:pointer;
+.wk-bundle-dot{
+  width:9px; height:9px; border-radius:50%; flex-shrink:0;
+  background:var(--wk-red, #b4502a);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--wk-red, #b4502a) 20%, transparent);
+  animation:wkBundlePulse 2.4s ease-in-out infinite;
 }
-.wk-runbanner button:hover{ border-color:var(--text); }
-.wk-runbanner button.x{ border:none; background:none; font-size:17px; padding:0 4px; color:var(--text-muted); }
+@keyframes wkBundlePulse{ 0%,100%{ opacity:1 } 50%{ opacity:.45 } }
+@media (prefers-reduced-motion: reduce){ .wk-bundle-dot{ animation:none } }
+.wk-bundle-text{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:220px; }
+.wk-bundle-text strong{ font-size:14px; font-weight:600; letter-spacing:-.2px; }
+.wk-bundle-sub{ font-size:12.5px; color:var(--text-muted); }
+.wk-bundle-dl{
+  flex-shrink:0; border:none; border-radius:999px; cursor:pointer;
+  background:var(--ink, #161616); color:#fff;
+  font-size:12.5px; font-weight:600; padding:8px 17px;
+  transition:transform .12s, opacity .15s;
+}
+.wk-bundle-dl:hover:not(:disabled){ transform:translateY(-1px); }
+.wk-bundle-dl:disabled{ opacity:.6; cursor:default; }
+.wk-bundle-x{
+  flex-shrink:0; border:none; background:none; cursor:pointer;
+  font-size:18px; line-height:1; padding:0 2px; color:var(--text-muted);
+}
+.wk-bundle-x:hover{ color:var(--text); }
+html.dark .wk-bundle-dl{ background:var(--text); color:var(--bg); }
+
 
 /* The invoice/quote is a paper document — always a white sheet with black ink,
    even in dark mode (otherwise the black text sits on a dark surface). */

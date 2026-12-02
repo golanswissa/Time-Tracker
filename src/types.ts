@@ -184,6 +184,12 @@ export interface RetainerSettings {
   tier2Rate: number;
   /** Cycle (YYYY-MM) the run last completed, so it only fires once a month. */
   lastRunMonth?: string;
+  /**
+   * Cycle (YYYY-MM) whose bundle has been downloaded or dismissed. While this
+   * trails `lastRunMonth` the app shows the "ready to download" notification,
+   * so it survives reloads instead of flashing once and vanishing.
+   */
+  lastBundleMonth?: string;
 }
 
 export interface Settings {
